@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocare 2026 — Cotas de Patrocínio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-dim: #8a6e2f;
+    --navy: #0B1929;
+    --navy-mid: #0f2136;
+    --navy-card: #111f30;
+    --navy-border: #1a3050;
+    --teal: #0d4a6b;
+    --white: #F5F0E8;
+    --muted: #7a9ab0;
+    --text: #ccd8e0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #0d4a6b44 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, #C9A84C18 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 60%, #0a3a5522 0%, transparent 60%),
+      linear-gradient(180deg, #0B1929 0%, #0d1f30 100%);
+  }
+
+  /* diagonal accent top-left */
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 35%;
+    height: 55%;
+    background: linear-gradient(135deg, #0d4a6b 0%, transparent 70%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    opacity: 0.6;
+  }
+
+  /* diagonal accent bottom-right */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 30%;
+    height: 40%;
+    background: linear-gradient(315deg, #C9A84C22 0%, transparent 70%);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero-year {
+    position: absolute;
+    top: 24px; right: 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    border: 1px solid var(--gold-dim);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logo {
+    margin-bottom: 28px;
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 6px;
+    line-height: 1;
+    text-shadow: 0 0 60px #C9A84C44;
+    animation: fadeUp 1s ease both;
+  }
+
+  .logo-text span {
+    color: var(--gold-light);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--navy-border);
+    border-bottom: 1px solid var(--navy-border);
+    padding: 8px 24px;
+    margin: 12px 0 32px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-title em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: var(--navy-border);
+    align-self: stretch;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeIn 2s 1s both;
+  }
+
+  .scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    transform: rotate(45deg);
+    animation: bounce 2s infinite;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 56px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .gold-rule {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 16px auto 0;
+  }
+
+  /* ── COTAS ── */
+  .cotas-section {
+    background: linear-gradient(180deg, var(--navy) 0%, #0d1e2e 100%);
+  }
+
+  .cotas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .cota-card {
+    border-radius: 20px;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .cota-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .cota-card.apoiador {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+  }
+
+  .cota-card.apoiador:hover {
+    box-shadow: 0 20px 60px #0000005a, 0 0 0 1px #2a4060;
+  }
+
+  .cota-card.parceiro {
+    background: linear-gradient(145deg, #0e1e30, #111e30);
+    border: 1px solid #2a4a6a;
+  }
+
+  .cota-card.parceiro:hover {
+    box-shadow: 0 20px 60px #0000005a, 0 0 0 1px #3a6090;
+  }
+
+  .cota-card.master {
+    background: linear-gradient(145deg, #1a1608, #161205);
+    border: 2px solid var(--gold);
+  }
+
+  .cota-card.master:hover {
+    box-shadow: 0 20px 80px #C9A84C22, 0 0 0 2px var(--gold);
+  }
+
+  .master-ribbon {
+    position: absolute;
+    top: 18px;
+    right: -28px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 40px;
+    transform: rotate(35deg);
+  }
+
+  /* glow top for master */
+  .cota-card.master::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 80px;
+    background: radial-gradient(ellipse, #C9A84C30 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cota-num {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .apoiador .cota-num { background: #1a3048; color: #6aaad0; }
+  .parceiro .cota-num { background: #1a3a5a; color: #5a9ad4; }
+  .master .cota-num { background: #C9A84C18; color: var(--gold); border: 1px solid #C9A84C44; }
+
+  .cota-nome {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .apoiador .cota-nome { color: #a0c0d8; }
+  .parceiro .cota-nome { color: #7ab0e0; }
+  .master .cota-nome { color: var(--gold); }
+
+  .cota-valor {
+    font-family: 'Cinzel', serif;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .apoiador .cota-valor { color: var(--white); }
+  .parceiro .cota-valor { color: var(--white); }
+  .master .cota-valor { color: var(--gold); text-shadow: 0 0 30px #C9A84C44; }
+
+  .cota-valor sup {
+    font-size: 18px;
+    font-weight: 400;
+    vertical-align: super;
+    opacity: 0.7;
+  }
+
+  .cota-divider {
+    height: 1px;
+    margin-bottom: 24px;
+  }
+
+  .apoiador .cota-divider { background: linear-gradient(90deg, transparent, #2a4060, transparent); }
+  .parceiro .cota-divider { background: linear-gradient(90deg, transparent, #3a5070, transparent); }
+  .master .cota-divider { background: linear-gradient(90deg, transparent, var(--gold-dim), transparent); }
+
+  .beneficios {
+    list-style: none;
+    flex: 1;
+  }
+
+  .beneficios li {
+    font-size: 13.5px;
+    color: var(--text);
+    padding: 9px 0;
+    border-bottom: 1px solid #ffffff08;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.45;
+    font-weight: 300;
+  }
+
+  .beneficios li:last-child { border-bottom: none; }
+
+  .beneficios li.herdado { opacity: 0.6; }
+
+  .ico {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+
+  .apoiador .ico { background: #1a3048; color: #6aaad0; }
+  .parceiro .ico { background: #1a3a5a; color: #5a9ad4; }
+  .master .ico { background: #C9A84C22; color: var(--gold); }
+
+  /* ── PRESENTES CONFIRMADOS ── */
+  .presentes-section {
+    background: linear-gradient(180deg, #0d1e2e 0%, var(--navy) 100%);
+  }
+
+  .presentes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .presente-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.3s ease;
+  }
+
+  .presente-card:hover {
+    border-color: var(--gold-dim);
+  }
+
+  .presente-card .nome {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .presente-card .papel {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ── ESTRUTURA ── */
+  .estrutura-section {
+    background: var(--navy);
+  }
+
+  .estrutura-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .estrutura-item {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 14px;
+    padding: 24px 16px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .estrutura-item:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-4px);
+  }
+
+  .estrutura-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .estrutura-item .titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ── ESTRATÉGIA ── */
+  .estrategia-section {
+    background: linear-gradient(180deg, var(--navy) 0%, #0d1e2e 100%);
+  }
+
+  .estrategia-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .estrategia-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .estrategia-card:hover { transform: translateY(-4px); }
+
+  .estrategia-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .estrategia-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .estrategia-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── DICA FINAL ── */
+  .dica-section {
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dica-box {
+    max-width: 900px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #C9A84C12, #0d4a6b12);
+    border: 1px solid #C9A84C44;
+    border-radius: 20px;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .dica-icon {
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .dica-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .dica-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .dica-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .dica-col p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--navy-border);
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+
+  .footer-sub {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .cotas-grid { grid-template-columns: 1fr; max-width: 440px; }
+    .logo-text { font-size: 52px; }
+    .hero-title { font-size: 32px; }
+    .hero-stats { gap: 28px; }
+    .estrutura-grid { grid-template-columns: repeat(3, 1fr); }
+    .presentes-grid { grid-template-columns: repeat(2, 1fr); }
+    .estrategia-grid { grid-template-columns: 1fr; }
+    .dica-box { grid-template-columns: 1fr; }
+    .dica-cols { grid-template-columns: 1fr; }
+    .priorizacao-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-year">2026</div>
+
+  <div class="hero-content">
+    <div class="hero-logo">
+      <div class="logo-text">V<span>o</span>care</div>
+    </div>
+
+    <div class="hero-tag">Arquidiocese de Fortaleza &nbsp;·&nbsp; Chama Forte</div>
+
+    <h1 class="hero-title">Proposta de <em>Patrocínio</em></h1>
+    <p class="hero-subtitle">Sua marca dentro de um movimento que transforma vidas</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">+3mil</span>
+        <span class="stat-label">Participantes</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">50</span>
+        <span class="stat-label">Stands</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">Live</span>
+        <span class="stat-label">Transmissão</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#cotas" class="scroll-hint" style="text-decoration:none; cursor:pointer;">
+    <div class="scroll-arrow"></div>
+    Conheça as cotas
+  </a>
+</section>
+
+<!-- SOBRE O EVENTO -->
+<section style="padding: 60px 24px; position:relative; z-index:1; background: linear-gradient(180deg, var(--navy) 0%, #0d1e2e 100%);">
+  <div style="max-width:700px; margin:0 auto; text-align:center;">
+    <div class="section-label">O Evento</div>
+    <h2 class="section-title">Um encontro que conecta vocações</h2>
+    <div class="gold-rule" style="margin-bottom:24px;"></div>
+    <p style="font-size:16px; color:var(--muted); line-height:1.9; font-weight:300;">
+      O <strong style="color:var(--white);">Vocare</strong> é a feira vocacional da Arquidiocese de Fortaleza — um evento que reúne vocações, movimentos e comunidades em uma experiência de fé, descoberta e conexão. Ao patrocinar o Vocare, sua marca se posiciona ao lado de um dos maiores encontros católicos do Ceará.
+    </p>
+  </div>
+</section>
+
+<!-- PRESENÇAS CONFIRMADAS -->
+<section class="presentes-section">
+  <div class="section-label">Palco Principal</div>
+  <h2 class="section-title">Presenças Confirmadas</h2>
+  <div class="gold-rule" style="margin-bottom:40px;"></div>
+
+  <div class="presentes-grid">
+    <div class="presente-card">
+      <div class="nome">Dom Gregório Paixão</div>
+      <div class="papel">Arcebispo</div>
+    </div>
+    <div class="presente-card">
+      <div class="nome">Pe. Helano Samy</div>
+      <div class="papel">Padre</div>
+    </div>
+    <div class="presente-card">
+      <div class="nome">Laura Salvador</div>
+      <div class="papel">Música</div>
+    </div>
+    <div class="presente-card">
+      <div class="nome">Camila Correia</div>
+      <div class="papel">Palco Principal</div>
+    </div>
+    <div class="presente-card">
+      <div class="nome">Ir. Maria Joana</div>
+      <div class="papel">Instituto Hesed</div>
+    </div>
+    <div class="presente-card">
+      <div class="nome">Ir. Maria Raquel</div>
+      <div class="papel">Instituto Hesed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRUTURA -->
+<section class="estrutura-section">
+  <div class="section-label">Infraestrutura</div>
+  <h2 class="section-title">O que o evento oferece</h2>
+  <div class="gold-rule" style="margin-bottom:40px;"></div>
+
+  <div class="estrutura-grid">
+    <div class="estrutura-item">
+      <div class="estrutura-icon">🎤</div>
+      <div class="titulo">Palco Principal</div>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-icon">🏪</div>
+      <div class="titulo">50 Stands 2×3m</div>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-icon">🍽️</div>
+      <div class="titulo">Restaurante</div>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-icon">🛋️</div>
+      <div class="titulo">Lounge</div>
+    </div>
+    <div class="estrutura-item">
+      <div class="estrutura-icon">🍜</div>
+      <div class="titulo">Praça de Alimentação</div>
+    </div>
+  </div>
+</section>
+
+<!-- COTAS -->
+<section class="cotas-section" id="cotas">
+  <div class="section-label">Patrocínio</div>
+  <h2 class="section-title">Cotas de Patrocínio</h2>
+  <p class="section-desc">Escolha a cota ideal para sua marca e faça parte deste movimento de fé e transformação.</p>
+
+  <div class="cotas-grid">
+
+    <!-- APOIADOR -->
+    <div class="cota-card apoiador">
+      <div class="cota-num">Cota 1</div>
+      <div class="cota-nome">Apoiador Vocare</div>
+      <div class="cota-valor"><sup>R$</sup>500</div>
+      <div class="cota-divider"></div>
+      <ul class="beneficios">
+        <li><div class="ico">✓</div>Logo nas artes de divulgação nas redes sociais do evento</li>
+        <li><div class="ico">✓</div>Logo no folder impresso distribuído no evento</li>
+        <li><div class="ico">✓</div>Menção como apoiador nos stories das redes</li>
+        <li><div class="ico">✓</div>Logo no telão durante intervalos no palco principal</li>
+        <li><div class="ico">✓</div>Tag nas redes quando a programação for divulgada</li>
+        <li><div class="ico">✓</div>Logo no crachá/credencial dos participantes</li>
+        <li><div class="ico">✓</div>Participação no mural de apoiadores (painel físico no evento)</li>
+        <li><div class="ico">✓</div>Certificado digital de patrocínio</li>
+      </ul>
+    </div>
+
+    <!-- PARCEIRO -->
+    <div class="cota-card parceiro">
+      <div class="cota-num">Cota 2</div>
+      <div class="cota-nome">Parceiro Vocare</div>
+      <div class="cota-valor"><sup>R$</sup>1.000</div>
+      <div class="cota-divider"></div>
+      <ul class="beneficios">
+        <li class="herdado"><div class="ico">✓</div>Tudo da cota Apoiador</li>
+        <li><div class="ico">✓</div>Logo em destaque no banner físico do evento</li>
+        <li><div class="ico">✓</div>Repost do perfil do patrocinador nas redes do evento</li>
+        <li><div class="ico">✓</div>Menção verbal no palco principal pelo apresentador</li>
+        <li><div class="ico">✓</div>Logo na abertura e encerramento da transmissão ao vivo</li>
+        <li><div class="ico">✓</div>Logo na tela de espera da live (antes do início)</li>
+        <li><div class="ico">✓</div>Distribuição de material da marca na entrada do evento</li>
+        <li><div class="ico">✓</div>Convite para a missa/abertura do evento</li>
+        <li><div class="ico">✓</div>2 credenciais VIP para o evento</li>
+        <li><div class="ico">✓</div>Acesso ao espaço VIP de patrocinadores — área de descanso e acesso privilegiado ao palco principal</li>
+      </ul>
+    </div>
+
+    <!-- MASTER -->
+    <div class="cota-card master">
+      <div class="master-ribbon">MAIS COMPLETO</div>
+      <div class="cota-num">Cota 3</div>
+      <div class="cota-nome">Patrocinador Vocare</div>
+      <div class="cota-valor"><sup>R$</sup>2.000</div>
+      <div class="cota-divider"></div>
+      <ul class="beneficios">
+        <li class="herdado"><div class="ico">✓</div>Tudo das cotas anteriores</li>
+        <li><div class="ico">✓</div>Stand 2m×3m em local privilegiado no evento</li>
+        <li><div class="ico">✓</div>Espaço para banner próprio nas proximidades do palco</li>
+        <li><div class="ico">✓</div>Chamada personalizada no palco — frase preparada sobre a marca</li>
+        <li><div class="ico">✓</div>Vinheta patrocinada na transmissão ao vivo</li>
+        <li><div class="ico">✓</div>Direito a sorteio ou ação no stand com apoio da organização</li>
+        <li><div class="ico">✓</div>Logo no vídeo pós-evento</li>
+        <li><div class="ico">✓</div>5 credenciais VIP para o evento</li>
+        <li><div class="ico">✓</div>Acesso exclusivo ao espaço VIP — posição preferencial ao palco, área de descanso e recepção diferenciada</li>
+        <li><div class="ico">✓</div>Relatório pós-evento com métricas de alcance</li>
+        <li><div class="ico">✓</div>Primeira oferta para renovar patrocínio na edição 2027</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ESTRATÉGIA -->
+<section class="estrategia-section">
+  <div class="section-label">Para a Organização</div>
+  <h2 class="section-title">Orientações Estratégicas</h2>
+  <div class="gold-rule" style="margin-bottom:40px;"></div>
+
+  <div class="estrategia-grid">
+    <div class="estrategia-card">
+      <h3>📱 Redes Sociais</h3>
+      <p>Monte um cronograma de publicações por cota antes de fechar os contratos. O Patrocinador Master deve ter sua marca aparecendo antes, durante e após o evento — garanta isso no calendário editorial.</p>
+    </div>
+    <div class="estrategia-card">
+      <h3>🎤 Menções no Palco</h3>
+      <p>Prepare um roteiro padrão para o apresentador. A menção deve soar natural e não comercial — algo como <em style="color:var(--white)">"realizado com o apoio de..."</em> — para preservar o tom espiritual do evento.</p>
+    </div>
+    <div class="estrategia-card">
+      <h3>📦 Posicionamento dos Stands</h3>
+      <p>Reserve os stands mais próximos aos acessos principais exclusivamente para os Patrocinadores Master. A visibilidade privilegiada é um argumento de venda forte para justificar o valor da cota.</p>
+    </div>
+    <div class="estrategia-card">
+      <h3>📊 Relatório Pós-Evento</h3>
+      <p>Registre o alcance das redes sociais, número de visualizações da live e público presente. Esse documento é essencial para fidelizar patrocinadores nas próximas edições do Vocare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DICA FINAL -->
+<div class="dica-section">
+  <div class="dica-box">
+    <div class="dica-icon">💡</div>
+    <div>
+      <h3>Como abordar cada perfil de patrocinador</h3>
+      <div class="dica-cols">
+        <div class="dica-col">
+          <h4>Marcas Seculares</h4>
+          <p>Para empresas como <strong style="color:var(--white)">URB Mídia</strong> e <strong style="color:var(--white)">Pro Hospital</strong>, enfatize os números: +3.000 pessoas, transmissão ao vivo, redes sociais ativas. Fale de visibilidade, alcance e retorno de imagem.</p>
+        </div>
+        <div class="dica-col">
+          <h4>Marcas Religiosas</h4>
+          <p>Para empresas como a <strong style="color:var(--white)">Livraria Shalom</strong>, enfatize o alinhamento de valores, a missão do evento e a conexão com o público católico engajado de Fortaleza e região.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIORIZAÇÃO DE PATROCINADORES -->
+<section style="padding: 80px 24px; position:relative; z-index:1; background: linear-gradient(180deg, #0d1e2e 0%, var(--navy) 100%);">
+  <div class="section-label">Potenciais Patrocinadores</div>
+  <h2 class="section-title">Por onde começar</h2>
+  <div class="gold-rule" style="margin-bottom:48px;"></div>
+
+  <div style="max-width:900px; margin:0 auto; display:grid; grid-template-columns: repeat(3,1fr); gap:24px;" class="priorizacao-grid">
+
+    <!-- CONVERSÃO RÁPIDA -->
+    <div style="background:var(--navy-card); border:1px solid var(--navy-border); border-radius:20px; padding:32px 26px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg, #4a9d6f, transparent);"></div>
+      <div style="font-size:28px; margin-bottom:14px;">🤝</div>
+      <div style="font-family:'Cinzel',serif; font-size:13px; color:#4a9d6f; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">Conversão Rápida</div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:20px; line-height:1.6; font-weight:300;">Alinhamento de valores facilita o "sim". Aborde primeiro.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Livraria Shalom</div>
+          <div style="font-size:11px; color:var(--muted);">Livraria católica — alinhamento total</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Colégios Católicos</div>
+          <div style="font-size:11px; color:var(--muted);">Marista, São João — valores alinhados</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Livraria Paulus</div>
+          <div style="font-size:11px; color:var(--muted);">Editora católica — público engajado</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALTO VALOR -->
+    <div style="background:var(--navy-card); border:1px solid var(--navy-border); border-radius:20px; padding:32px 26px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg, var(--gold), transparent);"></div>
+      <div style="font-size:28px; margin-bottom:14px;">💰</div>
+      <div style="font-family:'Cinzel',serif; font-size:13px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">Alto Valor</div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:20px; line-height:1.6; font-weight:300;">Ticket maior, exigem proposta mais elaborada e reunião presencial.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Pro Hospital</div>
+          <div style="font-size:11px; color:var(--muted);">Saúde — forte presença em Fortaleza</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Unimed Fortaleza</div>
+          <div style="font-size:11px; color:var(--muted);">Plano de saúde, forte presença local</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Pague Menos</div>
+          <div style="font-size:11px; color:var(--muted);">Empresa cearense, público familiar</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÍDIA COMO PERMUTA -->
+    <div style="background:var(--navy-card); border:1px solid var(--navy-border); border-radius:20px; padding:32px 26px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg, #6a9fd4, transparent);"></div>
+      <div style="font-size:28px; margin-bottom:14px;">📡</div>
+      <div style="font-family:'Cinzel',serif; font-size:13px; color:#6a9fd4; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">Mídia como Permuta</div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:20px; line-height:1.6; font-weight:300;">Entram com espaço publicitário em vez de dinheiro — amplificam o evento sem custo.</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">URB Mídia</div>
+          <div style="font-size:11px; color:var(--muted);">Mídia exterior — painéis em Fortaleza</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">TV Diário</div>
+          <div style="font-size:11px; color:var(--muted);">Grupo Edson Queiroz, alcance regional</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Rádio Shalom</div>
+          <div style="font-size:11px; color:var(--muted);">Audiência católica consolidada no CE</div>
+        </div>
+        <div style="background:#111e2e; border:1px solid #1a3050; border-radius:10px; padding:12px 14px;">
+          <div style="font-size:13px; color:var(--white); font-weight:700;">Rádio Dom Bosco</div>
+          <div style="font-size:11px; color:var(--muted);">Rádio católica com forte presença local</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Vocare</div>
+  <div class="footer-sub">Arquidiocese de Fortaleza &nbsp;·&nbsp; Chama Forte &nbsp;·&nbsp; 2026</div>
+</footer>
+
+</body>
+</html>
